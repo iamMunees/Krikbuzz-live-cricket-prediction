@@ -41,6 +41,7 @@ export const envSchema = z
       .string({ message: 'DATABASE_URL is required' })
       .trim()
       .min(1, 'DATABASE_URL is required'),
+    DATABASE_URL_UNPOOLED: optionalNonEmpty,
     DB_POOL_MAX: z.coerce.number().int().min(1).max(100).default(10),
     DB_POOL_IDLE_TIMEOUT_MS: z.coerce.number().int().min(1000).default(30000),
     DB_CONNECTION_TIMEOUT_MS: z.coerce.number().int().min(500).default(5000),

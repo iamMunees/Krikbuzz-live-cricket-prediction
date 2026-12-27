@@ -9,9 +9,9 @@ import { buildMatchPlayersSeed, getMatchCatalog } from '../src/config/matches';
  * Seeds the default administrator account (`admin@test.com` / `Password@123`) idempotently.
  */
 async function seed(): Promise<void> {
-  const databaseUrl = process.env.DATABASE_URL;
+  const databaseUrl = process.env.DATABASE_URL_UNPOOLED?.trim() || process.env.DATABASE_URL;
   if (!databaseUrl) {
-    throw new Error('DATABASE_URL is required to run seed');
+    throw new Error('DATABASE_URL (or DATABASE_URL_UNPOOLED) is required to run seed');
   }
 
   const isProduction = process.env.NODE_ENV === 'production';
