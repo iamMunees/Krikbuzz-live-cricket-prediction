@@ -2523,3 +2523,64 @@ progress.bucket-meter::-moz-progress-bar {
   color: #047857;
   border-color: #10b981;
 }
+
+/* Mobile Quick-Launch Chat FAB */
+.mobile-chat-fab {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .mobile-chat-fab {
+    position: fixed;
+    right: calc(1rem + env(safe-area-inset-right, 0px));
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background: linear-gradient(135deg, #059669 0%, #0f766e 100%);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 10px 24px -6px rgba(4, 120, 87, 0.55),
+      0 4px 10px rgba(15, 23, 42, 0.16);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .mobile-chat-fab:hover {
+    background: linear-gradient(135deg, #047857 0%, #115e59 100%);
+  }
+
+  .mobile-chat-fab:active {
+    transform: scale(0.95);
+  }
+
+  .site-footer {
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-chat-fab {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .mobile-chat-fab {
+    border: 2px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+}
+
+@media print {
+  .mobile-chat-fab {
+    display: none !important;
+  }
+}

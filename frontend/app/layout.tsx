@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import React from 'react';
 import { AppHeader } from '@/components/AppHeader';
+import { MobileChatFab } from '@/components/MobileChatFab';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { MatchProvider } from '@/contexts/MatchContext';
 import '@/styles/globals.css';
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               {children}
             </main>
             <footer
+              className="site-footer"
               style={{
                 maxWidth: '1520px',
                 margin: '1.5rem auto 0',
@@ -40,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             >
               LiveCricket Platform — Real-time match engine, predictions, AI commentary, and offline PWA support.
             </footer>
+            <MobileChatFab />
           </MatchProvider>
         </AuthProvider>
       </body>
